@@ -6,7 +6,7 @@ Acá van las capturas y videos de demostración que se muestran en el README pri
 
 | Archivo | Qué debería mostrar |
 |---|---|
-| `panel.png` | Panel de la PC con el código QR y la IP. |
+| `panel-volante.jpg` | ✅ Panel de la PC con el código QR y la IP (ya incluida). |
 | `volante-celular.png` | El volante en el celular, en modo giroscopio. |
 | `volante-touch.png` | El volante en modo táctil con pedales. |
 | `joystick-celular.png` | El joystick con los dos sticks y los botones. |

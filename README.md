@@ -84,6 +84,17 @@ Un **gamepad completo** en la pantalla del celular: dos sticks, gatillos, D-pad 
 
 ---
 
+## 🖼️ Capturas
+
+<div align="center">
+  <img src="docs/screenshots/panel-volante.jpg" alt="Panel de Volante Telemetría con IP, código QR y accesos rápidos" width="85%">
+  <p><em>Panel en la PC: IP local, código QR y accesos rápidos.</em></p>
+</div>
+
+> Las capturas del volante y del joystick en el celular se irán sumando en [`docs/screenshots/`](docs/screenshots/). Si querés colaborar con las tuyas, ¡son bienvenidas!
+
+---
+
 ## 🧠 Cómo funciona
 
 ```mermaid
