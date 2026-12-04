@@ -53,7 +53,7 @@ Usá la [plantilla de feature](../../issues/new?template=feature_request.yml) y 
 ### Preparar el proyecto
 
 ```powershell
-git clone https://github.com/__OWNER__/phone-gamepad-suite.git
+git clone https://github.com/ludago/phone-gamepad-suite.git
 cd phone-gamepad-suite/volante-telemetria
 
 python -m venv .venv

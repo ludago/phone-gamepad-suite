@@ -7,7 +7,7 @@
 **Convertí tu celular en un volante y en un joystick para PC, por Wi-Fi.**
 Sin cables, sin cuentas y sin instalar nada en el teléfono.
 
-[![CI](https://github.com/__OWNER__/phone-gamepad-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/__OWNER__/phone-gamepad-suite/actions/workflows/ci.yml)
+[![CI](https://github.com/ludago/phone-gamepad-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/ludago/phone-gamepad-suite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6.svg?logo=windows&logoColor=white)](#-requisitos)
@@ -220,7 +220,7 @@ phone-gamepad-suite/
 ### Levantar un proyecto en modo desarrollo
 
 ```powershell
-git clone https://github.com/__OWNER__/phone-gamepad-suite.git
+git clone https://github.com/ludago/phone-gamepad-suite.git
 cd phone-gamepad-suite/volante-telemetria
 
 python -m venv .venv
