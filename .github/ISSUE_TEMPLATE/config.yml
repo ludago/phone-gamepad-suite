@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 🔐 Reportar un problema de seguridad
-    url: https://github.com/__OWNER__/phone-gamepad-suite/security/advisories/new
+    url: https://github.com/ludago/phone-gamepad-suite/security/advisories/new
     about: No abras un issue público con detalles explotables. Usá el reporte privado.
   - name: 📖 Leer la documentación
-    url: https://github.com/__OWNER__/phone-gamepad-suite#-phone-gamepad-suite
+    url: https://github.com/ludago/phone-gamepad-suite#-phone-gamepad-suite
     about: Instalación, requisitos, preguntas frecuentes y cómo colaborar.
