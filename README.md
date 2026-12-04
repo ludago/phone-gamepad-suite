@@ -84,17 +84,6 @@ Un **gamepad completo** en la pantalla del celular: dos sticks, gatillos, D-pad 
 
 ---
 
-## 🖼️ Capturas
-
-<!-- Reemplazar por capturas reales en docs/screenshots/ cuando estén disponibles. -->
-<div align="center">
-  <img src="docs/banner.svg" alt="Vista general" width="80%">
-</div>
-
-> Las capturas paso a paso (panel con QR, volante en el celular, dashboard y página de prueba) se agregan en [`docs/screenshots/`](docs/screenshots/). Si querés colaborar sacándolas, ¡son bienvenidas!
-
----
-
 ## 🧠 Cómo funciona
 
 ```mermaid
