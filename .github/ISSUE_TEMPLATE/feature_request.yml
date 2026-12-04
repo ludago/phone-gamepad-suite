@@ -1,0 +1,63 @@
+name: 💡 Proponer una función
+description: Ideas, mejoras o nuevos juegos compatibles.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Las ideas son bienvenidas! Contanos qué te gustaría ver en el proyecto.
+
+  - type: dropdown
+    id: programa
+    attributes:
+      label: ¿A qué programa aplica?
+      options:
+        - Volante Telemetría
+        - Jostick Virtual
+        - Ambos / general
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema o necesidad resuelve?
+      placeholder: "Ej.: me gustaría poder usar el volante con una sola mano..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucion
+    attributes:
+      label: Solución propuesta
+      description: Describí cómo te imaginás la función.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que consideraste
+    validations:
+      required: false
+
+  - type: input
+    id: juego
+    attributes:
+      label: Juego o caso de uso
+      placeholder: "Ej.: F1 24, Assetto Corsa, uso casual"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: aporto
+    attributes:
+      label: ¿Querés ayudar a implementarlo?
+      options:
+        - label: Puedo colaborar con código o tests.
+          required: false
+        - label: Puedo probarlo en mi equipo.
+          required: false
+        - label: Solo propongo la idea.
+          required: false

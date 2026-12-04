@@ -1,0 +1,48 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Builds y artefactos
+build/
+dist/
+Output/
+
+# Datos locales, logs y certificados
+.test-data/
+*.log
+.local/
+certs/
+*.pem
+*.key
+
+# Configuración local
+.env
+.env.*
+
+# Instaladores y paquetes (van a GitHub Releases)
+installer/*.exe
+*.zip
+JostickVirtual-v*/
+VolanteTelemetria-v*/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/

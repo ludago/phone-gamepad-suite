@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Volante · Volante Telemetría</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0b0d' stroke='%233ddc84' stroke-width='6'/%3E%3Cpath d='M32 12v40M12 32h40' stroke='%233ddc84' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="wheel-mode">
+<div class="wheel-app">
+  <header class="wheel-top">
+    <span class="pill" id="conn"><span class="dot"></span>Conectando…</span>
+    <span class="pill" id="latency">— ms</span>
+    <span class="pill" id="mode-pill">Touch</span>
+    <span class="pill hidden" id="orientation-pill">—</span>
+    <div class="spacer"></div>
+    <button class="btn icon" id="btn-center" title="Centrar volante" aria-label="Centrar volante">◎</button>
+    <button class="btn icon" id="btn-calibrate" title="Calibración" aria-label="Calibración">⚙</button>
+    <button class="btn icon" id="btn-mode" title="Cambiar modo" aria-label="Cambiar modo">G</button>
+    <button class="btn icon" id="btn-fullscreen" data-icon="⛶" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+    <a class="btn icon" href="/" title="Volver al panel" aria-label="Volver al panel">⌂</a>
+  </header>
+
+  <main class="wheel-main" id="wheel-main">
+    <div class="wheel-visual">
+      <div class="wheel-rotor" id="wheel-rotor">
+        <span class="wheel-spoke s1"></span>
+        <span class="wheel-spoke s2"></span>
+        <span class="wheel-spoke s3"></span>
+        <span class="wheel-hub"></span>
+      </div>
+    </div>
+    <div class="wheel-center-readout">
+      <b id="steer-readout">0%</b>
+      dirección
+    </div>
+
+    <div class="pedal left" id="pedal-brake" data-pedal="brake" aria-label="Freno">
+      <div class="pedal-fill"></div>
+      <div class="pedal-label">Freno</div>
+      <div class="pedal-value">0%</div>
+    </div>
+    <div class="pedal right" id="pedal-throttle" data-pedal="throttle" aria-label="Acelerador">
+      <div class="pedal-fill"></div>
+      <div class="pedal-label">Acelerador</div>
+      <div class="pedal-value">0%</div>
+    </div>
+
+    <div class="shift-cluster left" aria-label="Cambios">
+      <button class="shift-btn" data-button="shift_down" aria-label="Bajar cambio">−</button>
+      <button class="shift-btn" data-button="shift_up" aria-label="Subir cambio">+</button>
+    </div>
+
+    <div class="hint-overlay hidden" id="hint">
+      <h3 id="hint-title">Giroscopio</h3>
+      <p id="hint-text"></p>
+      <div class="row" style="justify-content:center;flex-wrap:wrap">
+        <button class="btn primary" id="hint-action">Activar</button>
+        <button class="btn ghost" id="hint-touch">Usar touch</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wheel-bottom">
+    <button class="ctrl-btn" data-button="a">A</button>
+    <button class="ctrl-btn" data-button="b">B</button>
+    <button class="ctrl-btn" data-button="x">X</button>
+    <button class="ctrl-btn" data-button="y">Y</button>
+    <button class="ctrl-btn" data-button="back">Ver</button>
+    <button class="ctrl-btn" data-button="start">Menú</button>
+    <button class="ctrl-btn" data-button="drs">DRS</button>
+    <button class="ctrl-btn" data-button="handbrake">Freno de mano</button>
+  </footer>
+</div>
+
+<div class="modal hidden" id="calib-modal">
+  <div class="modal-card">
+    <h2>Calibración del volante</h2>
+    <p>
+      Sostené el celular como si fuera un volante (parado o acostado) y centrá
+      la posición. El rango indica cuántos grados hay que girar o inclinar
+      para llegar a fondo.
+    </p>
+    <div class="calib-steps"><span class="done"></span><span class="current"></span><span></span></div>
+    <div class="calib-raw">
+      <span>Giro actual</span>
+      <b id="calib-angle">—</b>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label for="calib-range">Rango de giro</label>
+      <div class="range-row">
+        <input type="range" id="calib-range" min="20" max="90" step="5" value="45">
+        <output id="calib-range-value">45°</output>
+      </div>
+      <span class="hint">Menos grados = más sensible. Más grados = más recorrido.</span>
+    </div>
+    <label class="check" style="margin-top:12px">
+      <input type="checkbox" id="calib-invert">
+      <span>Invertir dirección</span>
+    </label>
+    <div class="calib-raw" style="margin-top:12px">
+      <span>Salida</span>
+      <b id="calib-steer">0%</b>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="calib-close">Cerrar</button>
+      <button class="btn primary" id="calib-center">Centrar ahora</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/common.js"></script>
+<script src="/static/gyro_math.js"></script>
+<script src="/static/wheel.js"></script>
+</body>
+</html>

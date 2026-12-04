@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Configuración · Volante Telemetría</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0b0d' stroke='%233ddc84' stroke-width='6'/%3E%3Cpath d='M32 12v40M12 32h40' stroke='%233ddc84' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>Configuración</h1>
+        <p>Ajustes del volante y de la red</p>
+      </div>
+    </div>
+    <div class="row wrap">
+      <span class="pill" id="settings-status"><span class="dot"></span>Cargando…</span>
+      <a class="btn ghost" href="/">Panel</a>
+      <a class="btn ghost" href="/wheel">Volante</a>
+    </div>
+  </header>
+
+  <div id="restart-banner" class="banner hidden"></div>
+
+  <section class="hero" style="align-items:start">
+    <form class="card" id="config-form" autocomplete="off">
+      <h2 style="margin-top:0">Red y conexión</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="http_port">Puerto HTTP</label>
+          <input type="number" id="http_port" min="1" max="65535" required>
+          <span class="hint">Touch, dashboard y configuración. Por defecto 8766.</span>
+        </div>
+        <div class="field">
+          <label for="https_port">Puerto HTTPS</label>
+          <input type="number" id="https_port" min="1" max="65535" required>
+          <span class="hint">Giroscopio y wake lock. Por defecto 8767.</span>
+        </div>
+        <div class="field">
+          <label for="host">Escuchar en</label>
+          <select id="host">
+            <option value="0.0.0.0">Todas las interfaces (recomendado)</option>
+            <option value="127.0.0.1">Solo esta PC</option>
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="https_enabled">
+          <span>HTTPS activado (necesario para el giroscopio)</span>
+        </label>
+      </div>
+
+      <h2 style="margin:24px 0 12px">Salida al juego</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="backend">Backend</label>
+          <select id="backend">
+            <option value="auto">Automático (ViGEmBus → teclado → prueba)</option>
+            <option value="vigem">Xbox 360 virtual (ViGEmBus)</option>
+            <option value="keyboard">Teclado (A/D/W/S)</option>
+            <option value="mock">Modo prueba</option>
+          </select>
+          <span class="hint">Cambiar el backend requiere reiniciar la app.</span>
+        </div>
+        <div class="field">
+          <label for="deadzone">Zona muerta del volante</label>
+          <div class="range-row">
+            <input type="range" id="deadzone" min="0" max="0.3" step="0.01">
+            <output id="deadzone-value">0.04</output>
+          </div>
+        </div>
+        <div class="field">
+          <label for="trigger_deadzone">Zona muerta de pedales</label>
+          <div class="range-row">
+            <input type="range" id="trigger_deadzone" min="0" max="0.3" step="0.01">
+            <output id="trigger_deadzone-value">0.03</output>
+          </div>
+        </div>
+        <div class="field">
+          <label for="steer_curve">Curva de dirección</label>
+          <div class="range-row">
+            <input type="range" id="steer_curve" min="0.5" max="2.5" step="0.05">
+            <output id="steer_curve-value">1.00</output>
+          </div>
+          <span class="hint">1.00 es lineal. Más alto = menos sensible cerca del centro.</span>
+        </div>
+        <div class="field">
+          <label for="smoothing">Suavizado</label>
+          <div class="range-row">
+            <input type="range" id="smoothing" min="0" max="0.9" step="0.05">
+            <output id="smoothing-value">0.00</output>
+          </div>
+          <span class="hint">Más suavizado = menos temblor, pero más lag.</span>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="steer_invert">
+          <span>Invertir dirección</span>
+        </label>
+      </div>
+
+      <h2 style="margin:24px 0 12px">Interfaz</h2>
+      <div class="form-grid">
+        <label class="check">
+          <input type="checkbox" id="haptics">
+          <span>Vibración al tocar botones</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="show_latency">
+          <span>Mostrar latencia en el volante</span>
+        </label>
+      </div>
+
+      <h2 style="margin:24px 0 12px">Telemetría <span class="badge">Fase 2</span></h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="telemetry_source">Fuente</label>
+          <select id="telemetry_source" disabled>
+            <option value="none">Desactivada (Fase 1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f1_port">Puerto UDP de F1</label>
+          <input type="number" id="f1_port" value="20777" disabled>
+          <span class="hint">Se habilitará cuando llegue la telemetría real.</span>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="justify-content:flex-start;margin-top:24px">
+        <button class="btn primary" type="submit" id="save-btn">Guardar cambios</button>
+        <button class="btn ghost" type="button" id="reset-btn">Restablecer</button>
+        <button class="btn danger" type="button" id="shutdown-btn">Cerrar la app</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2 style="margin-top:0">Acceso desde el celular</h2>
+      <div class="qr-card" style="padding:0;background:none;border:0;box-shadow:none">
+        <img id="qr" alt="Código QR para abrir en el celular">
+        <div class="row">
+          <button class="btn ghost" type="button" data-target="http">HTTP</button>
+          <button class="btn ghost" type="button" data-target="https">HTTPS</button>
+        </div>
+        <div class="url mono" id="qr-url">Cargando…</div>
+      </div>
+      <dl class="kv" style="margin-top:14px">
+        <dt>PC</dt><dd id="net-hostname">—</dd>
+        <dt>IPs</dt><dd id="net-ips">—</dd>
+        <dt>HTTP</dt><dd class="mono" id="net-http">—</dd>
+        <dt>HTTPS</dt><dd class="mono" id="net-https">—</dd>
+      </dl>
+      <div class="row wrap" style="margin-top:12px">
+        <button class="btn ghost" type="button" id="copy-http">Copiar HTTP</button>
+        <button class="btn ghost" type="button" id="copy-https">Copiar HTTPS</button>
+      </div>
+      <p class="small muted" style="line-height:1.55;margin:14px 0 0">
+        El celular tiene que estar en la misma Wi-Fi. Si no carga, permití la app
+        en el Firewall de Windows o revisá que la red sea privada.
+      </p>
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Estado</h3>
+      <dl class="kv">
+        <dt>Salida</dt><dd id="status-backend">—</dd>
+        <dt>HTTPS</dt><dd id="status-https">—</dd>
+        <dt>Versión</dt><dd id="status-version">—</dd>
+        <dt>Clientes</dt><dd id="status-clients">—</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Datos y diagnóstico</h3>
+      <dl class="kv">
+        <dt>Carpeta</dt><dd class="mono small" id="status-datadir">—</dd>
+        <dt>Log</dt><dd class="mono small" id="status-logfile">—</dd>
+      </dl>
+      <div class="row wrap" style="margin-top:12px">
+        <a class="btn ghost" href="/test">Página de prueba</a>
+        <button class="btn ghost" type="button" id="copy-datadir">Copiar carpeta</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Los cambios de zona muerta, curva y suavizado se aplican al instante.
+    Los puertos, HTTPS y el backend necesitan reiniciar la app.
+  </footer>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/settings.js"></script>
+</body>
+</html>

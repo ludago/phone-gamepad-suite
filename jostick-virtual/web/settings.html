@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jostick Virtual - Configuración</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card row space"><div><h1>Configuración</h1><p class="muted">Cambios de puerto/backend requieren reinicio.</p></div><a class="btn" href="/">Volver</a></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Servidor</h2>
+        <div class="field"><label>Puerto HTTP</label><input id="http_port" type="number" min="1" max="65535"></div>
+        <div class="field"><label>Puerto HTTPS</label><input id="https_port" type="number" min="1" max="65535"></div>
+        <div class="field"><label><input id="https_enabled" type="checkbox"> HTTPS habilitado</label></div>
+        <div class="field"><label>Backend</label>
+          <select id="backend"><option value="auto">auto</option><option value="vigem">vigem</option><option value="keyboard">keyboard</option><option value="mock">mock</option></select>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Control</h2>
+        <div class="field"><label>Deadzone sticks: <span id="dz_val"></span></label><input id="stick_deadzone" type="range" min="0" max="0.4" step="0.01"></div>
+        <div class="field"><label>Deadzone gatillos: <span id="tdz_val"></span></label><input id="trigger_deadzone" type="range" min="0" max="0.3" step="0.01"></div>
+        <div class="field"><label>Curva sticks: <span id="curve_val"></span></label><input id="stick_curve" type="range" min="0.25" max="3" step="0.05"></div>
+        <div class="field"><label><input id="invert_ly" type="checkbox"> Invertir eje Y izquierdo</label></div>
+        <div class="field"><label><input id="invert_ry" type="checkbox"> Invertir eje Y derecho</label></div>
+        <h2>Giroscopio</h2>
+        <div class="field"><label>Stick controlado por gyro</label><select id="gyro_target"><option value="right">Derecho</option><option value="left">Izquierdo</option></select></div>
+        <div class="field"><label>Sensibilidad gyro: <span id="gyro_sens_val"></span></label><input id="gyro_sensitivity" type="range" min="0.1" max="3" step="0.1"></div>
+      </div>
+    </div>
+    <div class="card row">
+      <button class="btn primary" id="save">Guardar</button>
+      <button class="btn danger" id="reset">Restablecer</button>
+      <span class="muted" id="msg"></span>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/settings.js"></script>
+</body>
+</html>

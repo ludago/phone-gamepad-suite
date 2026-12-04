@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jostick Virtual - Panel</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card row space">
+      <div><h1>Jostick Virtual</h1><p>Gamepad virtual controlado desde el celular (Xbox 360 por ViGEmBus).</p></div>
+      <span class="pill" id="status-pill"><span class="dot"></span>Cargando…</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Conectar celular</h2>
+        <p>Escaneá el QR con el celular en la misma Wi-Fi.</p>
+        <div style="background:#fff;padding:10px;border-radius:12px;display:inline-block"><img id="qr" alt="QR" style="width:220px;height:220px;display:block"></div>
+        <div class="field" style="margin-top:12px"><label>URL HTTP</label><div class="row"><input id="http-url" readonly style="flex:1"><button class="btn" id="copy-http">Copiar</button></div></div>
+        <div class="field"><label>URL HTTPS (gyro/wake lock)</label><div class="row"><input id="https-url" readonly style="flex:1"><button class="btn" id="copy-https">Copiar</button></div></div>
+      </div>
+      <div class="card">
+        <h2>Accesos</h2>
+        <div class="row" style="margin-bottom:12px">
+          <a class="btn primary" href="/joystick">Abrir Joystick</a>
+          <a class="btn" href="/test">Prueba</a>
+          <a class="btn" href="/settings">Configuración</a>
+        </div>
+        <h2>Estado</h2>
+        <div class="kv">
+          <div>Backend</div><div id="backend">-</div>
+          <div>Clientes control</div><div id="clients">-</div>
+          <div>Último control</div><div id="last-control">-</div>
+          <div>HTTPS</div><div id="https-state">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/index.js"></script>
+</body>
+</html>

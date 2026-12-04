@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Volante Telemetría</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0b0d' stroke='%233ddc84' stroke-width='6'/%3E%3Cpath d='M32 12v40M12 32h40' stroke='%233ddc84' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>Volante Telemetría</h1>
+        <p>Volante y dashboard para el celular · Fase 1</p>
+      </div>
+    </div>
+    <span class="pill" id="status"><span class="dot"></span>Conectando…</span>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <section class="hero">
+    <div class="card">
+      <span class="badge">Volante virtual · sin instalar nada en el celular</span>
+      <h2>Tu celular<br>es el volante.</h2>
+      <p>
+        Abrí esta página en el celular, incliná o tocá la pantalla y jugá.
+        La PC convierte los movimientos en un mando Xbox 360 virtual para
+        F1 2018, Assetto Corsa y casi cualquier juego con gamepad.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/wheel">Abrir volante</a>
+        <a class="btn" href="/dashboard">Abrir dashboard</a>
+        <a class="btn ghost" href="/settings">Configuración</a>
+      </div>
+    </div>
+
+    <div class="card qr-card">
+      <img id="qr" alt="Código QR para abrir en el celular">
+      <div class="row">
+        <button class="btn ghost" data-target="http">HTTP</button>
+        <button class="btn ghost" data-target="https">HTTPS</button>
+      </div>
+      <div class="url mono" id="qr-url">Cargando…</div>
+      <div class="small muted">Escaneá desde el celular en la misma Wi-Fi.</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="mode-card" href="/wheel">
+      <span class="icon">🏎️</span>
+      <h3>Volante</h3>
+      <p>Giroscopio o touch, pedales analógicos, cambios y botones. Pantalla completa y wake lock.</p>
+    </a>
+    <a class="mode-card" href="/dashboard">
+      <span class="icon">📊</span>
+      <h3>Dashboard</h3>
+      <p>Monitor de entrada en tiempo real. En la Fase 2 se suman velocidad, RPM, marcha y telemetría real.</p>
+    </a>
+    <a class="mode-card" href="/settings">
+      <span class="icon">⚙️</span>
+      <h3>Configuración</h3>
+      <p>Zona muerta, sensibilidad, inversión, backend de salida, puertos y red.</p>
+    </a>
+    <a class="mode-card" href="/test">
+      <span class="icon">🧪</span>
+      <h3>Prueba</h3>
+      <p>Verificá el gamepad virtual, el estado del servidor, la red y los últimos logs.</p>
+    </a>
+  </section>
+
+  <section class="grid" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Estado del servidor</h3>
+      <dl class="kv">
+        <dt>Backend</dt><dd id="backend">—</dd>
+        <dt>Clientes</dt><dd id="clients">—</dd>
+        <dt>Versión</dt><dd id="version">—</dd>
+        <dt>HTTPS</dt><dd id="https">—</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Red</h3>
+      <dl class="kv">
+        <dt>PC</dt><dd id="hostname">—</dd>
+        <dt>IPs</dt><dd id="ips">—</dd>
+        <dt>HTTP</dt><dd class="mono" id="http-url">—</dd>
+        <dt>HTTPS</dt><dd class="mono" id="https-url">—</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Qué falta</h3>
+      <p class="small muted" style="line-height:1.55;margin:0">
+        Esta es la Fase 1: el volante ya funciona. La telemetría real
+        (velocidad, RPM, marcha y tiempos) llega en la Fase 2 con adaptadores
+        para F1 2018-2025, Assetto Corsa y ACC.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Volante Telemetría no está afiliado a Kunos Simulazioni, 505 Games, EA,
+    Codemasters ni Formula 1. Solo lee datos locales y no envía información a
+    Internet. Usalo únicamente en tu red local.
+  </footer>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/index.js"></script>
+</body>
+</html>

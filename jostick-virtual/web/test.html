@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jostick Virtual - Prueba</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>.bar{height:14px;background:#10151d;border:1px solid var(--border);border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2d76c7,#66b3ff);width:50%}.btnstate{display:inline-block;padding:6px 10px;border-radius:8px;background:#10151d;border:1px solid var(--border);margin:2px;font-size:.8rem}.btnstate.on{background:#1f4f80;border-color:#4da3ff}</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card row space"><div><h1>Prueba / Diagnóstico</h1><p class="muted">Estado en vivo del gamepad virtual.</p></div><div class="row"><a class="btn" href="/joystick">Joystick</a><a class="btn" href="/">Panel</a></div></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Estado</h2>
+        <div class="kv"><div>Conexión WS</div><div id="ws">-</div><div>Backend</div><div id="backend">-</div><div>Clientes control</div><div id="clients">-</div><div>Último control</div><div id="age">-</div></div>
+        <h2 style="margin-top:12px">Ejes</h2>
+        <div class="field"><label>LX <span id="lxv"></span></label><div class="bar"><i id="lxb"></i></div></div>
+        <div class="field"><label>LY <span id="lyv"></span></label><div class="bar"><i id="lyb"></i></div></div>
+        <div class="field"><label>RX <span id="rxv"></span></label><div class="bar"><i id="rxb"></i></div></div>
+        <div class="field"><label>RY <span id="ryv"></span></label><div class="bar"><i id="ryb"></i></div></div>
+        <div class="field"><label>LT <span id="ltv"></span></label><div class="bar"><i id="ltb" style="width:0%;background:linear-gradient(90deg,#3dcc66,#7ee08d)"></i></div></div>
+        <div class="field"><label>RT <span id="rtv"></span></label><div class="bar"><i id="rtb" style="width:0%;background:linear-gradient(90deg,#c74d2d,#ff8a6b)"></i></div></div>
+      </div>
+      <div class="card">
+        <h2>Botones</h2>
+        <div id="buttons"></div>
+        <h2 style="margin-top:12px">Logs</h2>
+        <div class="row" style="margin-bottom:8px"><button class="btn" id="refresh-logs">Actualizar logs</button></div>
+        <div class="log" id="logs">Cargando…</div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script src="/static/test.js"></script>
+</body>
+</html>

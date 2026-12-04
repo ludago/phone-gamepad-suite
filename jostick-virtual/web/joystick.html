@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Jostick Virtual</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="joy-page">
+  <div class="topbar">
+    <div class="row">
+      <strong>Jostick Virtual</strong>
+      <span class="pill" id="conn"><span class="dot"></span>Conectando…</span>
+      <span class="pill hidden" id="latency">-- ms</span>
+      <span class="pill" id="gyro-pill">Gyro: off</span>
+    </div>
+    <div class="row">
+      <button class="btn icon" id="btn-gyro" title="Giroscopio">G</button>
+      <button class="btn icon" id="btn-fullscreen" data-icon="⛶" title="Pantalla completa">⛶</button>
+      <a class="btn icon" href="/" title="Panel">⌂</a>
+    </div>
+  </div>
+
+  <div class="joy-layout">
+    <div class="shoulder" style="grid-column:1;grid-row:1">
+      <div class="row space"><strong>LB / LT</strong><span class="small" id="lt-val">0%</span></div>
+      <button class="btn" data-button="lb" id="btn-lb">LB</button>
+      <div class="trigger" id="lt-trigger"><div class="trigger-fill" id="lt-fill"></div><div class="trigger-val">LT</div></div>
+    </div>
+
+    <div class="center-col" style="grid-column:2;grid-row:1/4">
+      <div class="pad">
+        <div class="row space" style="margin-bottom:8px"><span class="small">D-Pad</span><span class="small">ABXY</span></div>
+        <div class="row" style="justify-content:space-around;gap:12px;flex-wrap:wrap">
+          <div class="dpad">
+            <div></div><button class="btn" data-button="dpad_up">▲</button><div></div>
+            <button class="btn" data-button="dpad_left">◀</button><div></div><button class="btn" data-button="dpad_right">▶</button>
+            <div></div><button class="btn" data-button="dpad_down">▼</button><div></div>
+          </div>
+          <div class="face">
+            <button class="btn y" data-button="y">Y</button>
+            <button class="btn x" data-button="x">X</button>
+            <button class="btn b" data-button="b">B</button>
+            <button class="btn a" data-button="a">A</button>
+          </div>
+        </div>
+        <div class="mid" style="margin-top:10px">
+          <button class="btn" data-button="back">Back</button>
+          <button class="btn" data-button="guide">Guide</button>
+          <button class="btn" data-button="start">Start</button>
+        </div>
+        <div class="small" style="margin-top:10px;text-align:center" id="hint">Usá pantalla completa. Gyro requiere HTTPS.</div>
+      </div>
+      <div class="pad statusbar" id="debug">
+        <span class="pill">LX <span id="dbg-lx">0</span></span>
+        <span class="pill">LY <span id="dbg-ly">0</span></span>
+        <span class="pill">RX <span id="dbg-rx">0</span></span>
+        <span class="pill">RY <span id="dbg-ry">0</span></span>
+      </div>
+    </div>
+
+    <div class="shoulder" style="grid-column:3;grid-row:1">
+      <div class="row space"><strong>RB / RT</strong><span class="small" id="rt-val">0%</span></div>
+      <button class="btn" data-button="rb" id="btn-rb">RB</button>
+      <div class="trigger" id="rt-trigger"><div class="trigger-fill rt" id="rt-fill"></div><div class="trigger-val">RT</div></div>
+    </div>
+
+    <div class="stick-area" id="stick-left" style="grid-column:1;grid-row:2/4">
+      <div class="stick-label">Stick Izquierdo</div>
+      <div class="stick-val" id="left-val">0, 0</div>
+      <div class="stick-base"><div class="stick-knob" id="left-knob"></div></div>
+      <button class="btn" data-button="l3" style="position:absolute;left:10px;bottom:10px">L3</button>
+    </div>
+
+    <div class="stick-area" id="stick-right" style="grid-column:3;grid-row:2/4">
+      <div class="stick-label">Stick Derecho</div>
+      <div class="stick-val" id="right-val">0, 0</div>
+      <div class="stick-base"><div class="stick-knob" id="right-knob"></div></div>
+      <button class="btn" data-button="r3" style="position:absolute;right:10px;bottom:10px">R3</button>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/joystick.js"></script>
+</body>
+</html>

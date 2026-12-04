@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Prueba · Volante Telemetría</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0b0d' stroke='%233ddc84' stroke-width='6'/%3E%3Cpath d='M32 12v40M12 32h40' stroke='%233ddc84' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>Prueba del gamepad</h1>
+        <p>Verificá que el mando virtual funcione sin abrir el juego</p>
+      </div>
+    </div>
+    <div class="row wrap">
+      <span class="pill" id="test-status"><span class="dot"></span>Cargando…</span>
+      <a class="btn ghost" href="/">Panel</a>
+      <a class="btn ghost" href="/settings">Configuración</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="card">
+      <span class="badge">Gamepad API</span>
+      <h2 style="margin:10px 0">Mando detectado</h2>
+      <p class="muted small" id="gamepad-name">
+        Mové el volante o tocá un botón para despertar la Gamepad API.
+      </p>
+      <div class="gamepad-visual">
+        <div class="gp-stick" id="gp-stick"><span></span></div>
+        <div class="gp-axes">
+          <div><b>Eje X (volante)</b><meter id="gp-axis0" min="-1" max="1" value="0"></meter><span id="gp-axis0-value">0.00</span></div>
+          <div><b>Eje Y</b><meter id="gp-axis1" min="-1" max="1" value="0"></meter><span id="gp-axis1-value">0.00</span></div>
+        </div>
+      </div>
+      <div class="pedal-bars" style="margin-top:16px">
+        <div class="pedal-bar">
+          <span>Freno · eje 2</span>
+          <div class="rpm-track"><div class="rpm-fill" id="gp-brake-fill" style="width:0%"></div></div>
+          <b id="gp-brake-value">0%</b>
+        </div>
+        <div class="pedal-bar">
+          <span>Gas · eje 3</span>
+          <div class="rpm-track"><div class="rpm-fill" id="gp-throttle-fill" style="width:0%"></div></div>
+          <b id="gp-throttle-value">0%</b>
+        </div>
+      </div>
+      <h3 style="margin:18px 0 8px">Botones</h3>
+      <div class="chips" id="gp-buttons"></div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Simulador de celular</span>
+      <h2 style="margin:10px 0">Mandar controles de prueba</h2>
+      <p class="muted small">
+        Envía un paquete por WebSocket como si fuera el celular. Sirve para probar
+        el mando virtual con el backend en modo <span class="mono">mock</span> o
+        <span class="mono">vigem</span> sin abrir el teléfono.
+      </p>
+      <div class="row wrap" style="margin:14px 0">
+        <button class="btn primary" type="button" id="test-connect">Conectar</button>
+        <button class="btn ghost" type="button" id="test-center">Centrar</button>
+        <button class="btn ghost" type="button" id="test-left">Girar izq.</button>
+        <button class="btn ghost" type="button" id="test-right">Girar der.</button>
+        <button class="btn ghost" type="button" id="test-throttle">Gas</button>
+        <button class="btn ghost" type="button" id="test-brake">Freno</button>
+      </div>
+      <div class="kv">
+        <dt>WebSocket</dt><dd id="test-ws">Desconectado</dd>
+        <dt>Backend</dt><dd id="test-backend">—</dd>
+        <dt>Último control</dt><dd id="test-last">—</dd>
+      </div>
+      <p class="small muted" style="line-height:1.55">
+        Para liberar los controles, soltá los botones o presioná <b>Centrar</b>.
+        El watchdog del servidor libera todo después de 0,5 s sin paquetes.
+      </p>
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Red</h3>
+      <dl class="kv">
+        <dt>PC</dt><dd id="net-hostname">—</dd>
+        <dt>IPs</dt><dd id="net-ips">—</dd>
+        <dt>HTTP</dt><dd class="mono" id="net-http">—</dd>
+        <dt>HTTPS</dt><dd class="mono" id="net-https">—</dd>
+      </dl>
+      <div class="row wrap" style="margin-top:12px">
+        <a class="btn ghost" href="/wheel">Abrir volante</a>
+        <a class="btn ghost" href="/dashboard">Abrir dashboard</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Checklist</h3>
+      <ol class="calib-steps">
+        <li>Confirmá que el backend no diga <span class="mono">mock</span>.</li>
+        <li>Presioná <span class="mono">Win + R</span>, escribí <span class="mono">joy.cpl</span> y abrí Propiedades.</li>
+        <li>Mové el eje X y los gatillos: deben aparecer como <b>Xbox 360 Controller</b>.</li>
+        <li>Probá el juego y elegí ese mando en las opciones de control.</li>
+        <li>En el celular, verificá que la IP sea la de la Wi-Fi y no una VPN.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <div class="row-between">
+      <h3 style="margin:0">Log de la app</h3>
+      <button class="btn ghost" type="button" id="log-refresh">Actualizar</button>
+    </div>
+    <pre class="log-view mono" id="log-view">Cargando…</pre>
+  </section>
+
+  <footer class="footer">
+    Esta página es solo diagnóstico. El juego ve un mando Xbox 360 real mientras la app esté abierta.
+  </footer>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/test.js"></script>
+</body>
+</html>
