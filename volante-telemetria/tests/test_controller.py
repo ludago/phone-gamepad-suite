@@ -10,7 +10,10 @@ import pytest
 from volante_telemetria.controller import ViGEmBackend
 from volante_telemetria.input_state import ControlState
 
-vgamepad = pytest.importorskip("vgamepad")
+try:
+    vgamepad = pytest.importorskip("vgamepad")
+except RuntimeError as exc:  # vgamepad instalado pero sin el driver ViGEmBus
+    pytest.skip(f"ViGEmBus no disponible: {exc}", allow_module_level=True)
 
 
 def make_backend():
